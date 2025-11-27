@@ -1,0 +1,104 @@
+// 🧩 1. Observer Interface - Defines what every device (observer) must be able to do
+// Any smart device that wants to receive weather updates must implement this interface
+interface WeatherDevice {
+// Method that gets called when WeatherStation sends an update
+receiveWeatherUpdate(weather: string): void;
+}
+
+// 🛰️ 2. Subject Interface - Defines the actions any broadcaster must perform
+// A WeatherBroadcaster can have devices subscribe/unsubscribe and can notify all devices
+interface WeatherBroadcaster {
+// Allow a device to subscribe for updates
+subscribeDevice(device: WeatherDevice): void;
+
+// Allow a device to unsubscribe (stop receiving updates)
+unsubscribeDevice(device: WeatherDevice): void;
+
+// Notify all subscribed devices about the latest weather update
+notifyAllDevices(): void;
+}
+
+// 🌦️ 3. Concrete Subject - The actual WeatherStation that sends updates to all devices
+class WeatherStation implements WeatherBroadcaster {
+// List of all devices currently subscribed
+private devices: WeatherDevice[] = [];
+
+// Holds the current weather information
+private currentWeather: string = '';
+
+// Add a new device to the subscribers list
+subscribeDevice(device: WeatherDevice) {
+this.devices.push(device);
+}
+
+// Remove a device from the subscribers list
+unsubscribeDevice(device: WeatherDevice) {
+this.devices = this.devices.filter(d => d !== device);
+}
+
+// Notify all subscribed devices about the latest weather change
+notifyAllDevices() {
+for (const device of this.devices) {
+// Each device reacts to the weather update in its own way
+device.receiveWeatherUpdate(this.currentWeather);
+}
+}
+
+// Update the weather and immediately inform all devices
+updateWeather(weather: string) {
+this.currentWeather = weather;
+console.log(`\n[WeatherStation] Weather updated to: ${weather}`);
+this.notifyAllDevices(); // Broadcast the new weather
+}
+}
+
+// 📱 4. Concrete Observers - Devices that react when weather updates are broadcast
+// Each device implements the WeatherDevice interface and defines its own response
+
+class Smartphone implements WeatherDevice {
+receiveWeatherUpdate(weather: string) {
+console.log(`[Smartphone] Weather update received: ${weather}`);
+}
+}
+
+class Tablet implements WeatherDevice {
+receiveWeatherUpdate(weather: string) {
+console.log(`[Tablet] Weather update received: ${weather}`);
+}
+}
+
+class Smartwatch implements WeatherDevice {
+receiveWeatherUpdate(weather: string) {
+console.log(`[Smartwatch] Weather update received: ${weather}`);
+}
+}
+
+// ⚙️ 5. Using the Observer Pattern - Demonstrating how it all works together
+const weatherStation = new WeatherStation(); // The broadcaster (Subject)
+
+const myPhone = new Smartphone(); // Observer 1
+const myTablet = new Tablet(); // Observer 2
+const myWatch = new Smartwatch(); // Observer 3
+
+// 🔔 Devices subscribe to the WeatherStation for updates
+weatherStation.subscribeDevice(myPhone);
+weatherStation.subscribeDevice(myTablet);
+weatherStation.subscribeDevice(myWatch);
+
+// 🌤️ Weather changes to Sunny → all devices get notified automatically
+weatherStation.updateWeather("Sunny");
+// Output:
+// [WeatherStation] Weather updated to: Sunny
+// [Smartphone] Weather update received: Sunny
+// [Tablet] Weather update received: Sunny
+// [Smartwatch] Weather update received: Sunny
+
+// ❌ Tablet unsubscribes → it will no longer get updates
+weatherStation.unsubscribeDevice(myTablet);
+
+// 🌧️ Weather changes to Rainy → only remaining devices get notified
+weatherStation.updateWeather("Rainy");
+// Output:
+// [WeatherStation] Weather updated to: Rainy
+// [Smartphone] Weather update received: Rainy
+// [Smartwatch] Weather update received: Rainy
