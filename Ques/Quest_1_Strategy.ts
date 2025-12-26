@@ -43,7 +43,7 @@ class PaymentProcessor{
         this.strategy = strategy
     }
 
-    paymentProcess(amount : number){ // amountPayed
+    paymentProcess(amount : number){ // amountPayed (process hona ka scene)
         this.strategy.pay(amount)
     }
 }

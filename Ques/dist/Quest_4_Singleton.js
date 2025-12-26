@@ -1,13 +1,13 @@
 "use strict";
 // https://cdn-wl-assets.classplus.co/production/single/tlotqm/6339e667-e8c8-4ec6-8379-7d2b7aad8d2a.pdf
 Object.defineProperty(exports, "__esModule", { value: true });
-// Singleton Design Pattern is a creational pattern that ensures a class has only one instance and provides a global point of access to that instance.
+// A Singleton means only ONE object (instance) of a class is allowed in the whole application. Even if you try to create the object many times, you always get the same one.
 class Singleton {
     // Holds the single instance of the class
     static instance;
     // Private constructor prevents direct instantiation using `new`
     constructor() {
-        console.log(`New instance Created!`);
+        console.log('New instance Created!');
     }
     // Static method to get the single instance
     static getInstance() {
@@ -20,7 +20,7 @@ class Singleton {
     }
     // Example method to show functionality
     showMessage() {
-        console.log(`Hello from Singleton!`);
+        console.log('Hello from Singleton!');
     }
 }
 // Trying to get instances

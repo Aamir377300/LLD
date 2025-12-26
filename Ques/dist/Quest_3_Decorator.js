@@ -27,6 +27,7 @@ class ToppingDecorator {
         this.pizza_p = pizza_p;
     }
 }
+// Customizations: Ingredients likqe Cheese, Olives, or Jalapeno.
 // Concrete Decorators
 class Cheese extends ToppingDecorator {
     getDescription() {
@@ -54,9 +55,17 @@ class Jalapeno extends ToppingDecorator {
         return this.pizza_p.getCost() + 25;
     }
 }
-const pizza1 = new Cheese(new Margherita());
-console.log(pizza1.getDescription());
+const basePizza_Margherita = new Margherita();
+const pizza1 = new Cheese(basePizza_Margherita);
+console.log(pizza1.getDescription()); // Margherita + cheese
 console.log(pizza1.getCost());
-const pizza2 = new Olives(new Cheese(new Jalapeno(new Margherita)));
-console.log(pizza2.getDescription());
+const basePizza_Farmhouse = new Farmhouse();
+const pizza2 = new Jalapeno(new Cheese(basePizza_Farmhouse));
+console.log(pizza2.getDescription()); // Margherita + cheese
 console.log(pizza2.getCost());
+// const pizza1 = new Cheese(new Margherita())
+// console.log(pizza1.getDescription())
+// console.log(pizza1.getCost())
+// const pizza2 = new Olives(new Cheese(new Jalapeno(new Margherita)))
+// console.log(pizza2.getDescription())
+// console.log(pizza2.getCost())

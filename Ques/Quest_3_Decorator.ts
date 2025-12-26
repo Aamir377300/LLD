@@ -9,6 +9,9 @@
 // Toppings like cheese, olives, or jalapeno are decorators.
 // You can combine toppings dynamically and get the updated cost and description.
 
+// Base Component: Margherita or Farmhouse Pizza (base cost and description).
+// Customizations: Ingredients like Cheese, Olives, or Jalapeno.
+
 // base 
 interface Pizza{
     getDescription(): string
@@ -51,6 +54,7 @@ abstract class ToppingDecorator implements Pizza{
     abstract getCost(): number
 }
 
+// Customizations: Ingredients likqe Cheese, Olives, or Jalapeno.
 // Concrete Decorators
 class Cheese extends ToppingDecorator{
     getDescription(): string {
@@ -82,11 +86,23 @@ class Jalapeno extends ToppingDecorator {
     }
   }
 
-const pizza1 = new Cheese(new Margherita())
-console.log(pizza1.getDescription())
-console.log(pizza1.getCost())
+const basePizza_Margherita = new Margherita()
+const pizza1 = new Cheese(basePizza_Margherita)
+
+console.log(pizza1.getDescription()) // Margherita + cheese
+console.log(pizza1.getCost())   
+
+const basePizza_Farmhouse = new Farmhouse();
+const pizza2 = new Jalapeno(new Cheese(basePizza_Farmhouse))
+
+console.log(pizza2.getDescription()) // Margherita + cheese
+console.log(pizza2.getCost()) 
+
+// const pizza1 = new Cheese(new Margherita())
+// console.log(pizza1.getDescription())
+// console.log(pizza1.getCost())
 
 
-const pizza2 = new Olives(new Cheese(new Jalapeno(new Margherita)))
-console.log(pizza2.getDescription())
-console.log(pizza2.getCost())
+// const pizza2 = new Olives(new Cheese(new Jalapeno(new Margherita)))
+// console.log(pizza2.getDescription())
+// console.log(pizza2.getCost())

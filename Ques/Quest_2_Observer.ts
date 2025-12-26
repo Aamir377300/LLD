@@ -1,10 +1,10 @@
-// Observer Design Pattern 
+// WObserver Design Pattern 
 
 // https://cdn-wl-assets.classplus.co/production/single/tlotqm/05413d46-d161-42d0-a20e-6b7a88421917.pdf
 
 // https://www.geeksforgeeks.org/system-design/observer-pattern-set-1-introduction/
 
-// observer -> jo subject ko dek raha hai wo change kr raha hai ya nahi  
+// observer -> jo subject kvo dek raha hai wo change kr raha hai ya nahi  
 
 // subject jis ki state change honi hai 
 
@@ -13,7 +13,7 @@
 // OBSERVER INTERFACE
 // ========================
 // Observers implement this interface and are notified of changes
-interface Observer{
+interface WObserver{
     update(weather: string): void
 }
 
@@ -21,9 +21,9 @@ interface Observer{
 // ========================
 // Subject keeps track of observers and notifies them of changes
 interface Subject{
-    subscribe(observer : Observer): void
-    unsubscribe(observer: Observer): void
-    notifyAllDevice(): void
+    subscribe(observer : WObserver): void
+    unsubscribe(observer: WObserver): void
+    notifyAllDevice(): void // Because notifyAllDevice() is not about one observer, it is about notifying ALL subscribed observers, which are already stored inside the subject.
 }
 
 
@@ -32,21 +32,22 @@ interface Subject{
 // ========================
 // WeatherStation maintains state (currentWeather) and list of observers
 class WeatherStation implements Subject{
-    private obserever_s: Observer[] = [] // here the observers is same due it has the 's' extra
+    private obserever_s: WObserver[] = [] // here the observers is same due it has the 's' extra
     private currentWeather: string = '' 
 
-    subscribe(observer: Observer): void {
+    subscribe(observer: WObserver): void {
         this.obserever_s.push(observer)
     }
 
-    unsubscribe(observer: Observer): void {
+    unsubscribe(observer: WObserver): void {
         this.obserever_s = this.obserever_s.filter(o => o !=observer)
     }
 
     notifyAllDevice(): void {
-        for(const o of this.obserever_s){
-            o.update(this.currentWeather)
-        }
+        this.obserever_s.forEach(o => o.update(this.currentWeather));
+        // for(const o of this.obserever_s){
+        //     o.update(this.currentWeather)
+        // }
     }
 
     setWeather(newWeather : string): void{
@@ -60,24 +61,23 @@ class WeatherStation implements Subject{
 // ========================
 // Each observer implements the update method to react to changes
 
-class Smartphone implements Observer{
+class Smartphone implements WObserver{
     update(weather: string): void {
         console.log(`[Smartphone] display the new weather ${weather}`)
     }
 }
 
-class Tablet implements Observer {
+class Tablet implements WObserver {
     update(weather: string): void {
       console.log(`[Tablet] Showing updated weather: ${weather}`);
     }
   }
   
-class Smartwatch implements Observer {
+class Smartwatch implements WObserver {
     update(weather: string): void {
       console.log(`[Smartwatch] Notifying user about: ${weather}`);
     }
   }
-
 
 
 const station= new WeatherStation()

@@ -1,5 +1,5 @@
 "use strict";
-// Observer Design Pattern 
+// WObserver Design Pattern 
 Object.defineProperty(exports, "__esModule", { value: true });
 // ========================
 // CONCRETE SUBJECT
@@ -15,9 +15,10 @@ class WeatherStation {
         this.obserever_s = this.obserever_s.filter(o => o != observer);
     }
     notifyAllDevice() {
-        for (const o of this.obserever_s) {
-            o.update(this.currentWeather);
-        }
+        this.obserever_s.forEach(o => o.update(this.currentWeather));
+        // for(const o of this.obserever_s){
+        //     o.update(this.currentWeather)
+        // }
     }
     setWeather(newWeather) {
         this.currentWeather = newWeather;
